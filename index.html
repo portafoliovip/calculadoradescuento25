@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Descuento - Pacific Fajas</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f5132,#198754);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.calculadora{
+    background:#fff;
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#198754;
+    margin-bottom:10px;
+}
+
+.titulo{
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:10px;
+    color:#111;
+}
+
+.subtitulo{
+    color:#666;
+    margin-bottom:25px;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.nota{
+    background:#e8fff1;
+    color:#146c43;
+    padding:15px;
+    border-radius:15px;
+    font-size:14px;
+    margin-bottom:20px;
+    line-height:1.5;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:15px;
+    border:2px solid #ddd;
+    font-size:18px;
+    margin-bottom:20px;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-calcular{
+    background:#198754;
+    color:white;
+    margin-bottom:15px;
+}
+
+.btn-calcular:hover{
+    background:#146c43;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#f8f9fa;
+    padding:20px;
+    border-radius:20px;
+    display:none;
+}
+
+.ahorro{
+    color:#198754;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.total{
+    margin-top:10px;
+    font-size:28px;
+    font-weight:bold;
+    color:#111;
+}
+
+.btn-wp{
+    display:block;
+    text-decoration:none;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:15px;
+    font-weight:bold;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+.btn-wp:hover{
+    background:#1ebe5d;
+}
+
+.texto-final{
+    margin-top:15px;
+    color:#777;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+    <div class="logo">Pacific Fajas</div>
+
+    <div class="titulo">
+        Calcula tu descuento
+    </div>
+
+    <div class="subtitulo">
+        Descubre cuánto ahorrarías hoy con nuestro 25% OFF ADICIONAL
+    </div>
+
+    <div class="nota">
+        ✨ Beneficio Mayorista: 25% de descuento adicional aplica para pedidos a partir de 50 und.
+    </div>
+
+    <input type="number" id="precio" placeholder="Ejemplo: 150000">
+
+    <button class="btn-calcular" onclick="calcularDescuento()">
+        CALCULAR DESCUENTO
+    </button>
+
+    <div class="resultado" id="resultado">
+
+        <div class="ahorro" id="ahorro"></div>
+
+        <div class="total" id="total"></div>
+
+        <a class="btn-wp"
+        href="https://wa.link/ddmj28"
+        target="_blank">
+        MÁS INFO POR WHATSAPP
+        </a>
+
+    </div>
+
+    <div class="texto-final">
+        Promoción válida por tiempo limitado
+    </div>
+
+</div>
+
+<script>
+
+function calcularDescuento(){
+
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    if(isNaN(precio) || precio <= 0){
+        alert("Ingresa un valor válido");
+        return;
+    }
+
+    let descuento = precio * 0.25;
+    let total = precio - descuento;
+
+    document.getElementById("resultado").style.display = "block";
+
+    document.getElementById("ahorro").innerHTML =
+    "✨ Ahorras $" + descuento.toLocaleString('es-CO');
+
+    document.getElementById("total").innerHTML =
+    "💖 Pagas $" + total.toLocaleString('es-CO');
+
+}
+
+</script>
+
+</body>
+</html>
